@@ -1,0 +1,46 @@
+.dashboard-container {
+  min-height: 100vh;
+  background: #f4f6f9;
+  padding: 30px;
+}
+
+.dashboard-container h1 {
+  text-align: center;
+  color: #2575fc;
+  margin-bottom: 30px;
+}
+
+.artist-card {
+  width: 300px;
+  background: white;
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.artist-card img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+}
+
+.artist-card h2 {
+  margin-top: 10px;
+  color: #333;
+}
+
+.artist-card p {
+  margin: 8px 0;
+}
+
+.artist-card button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #2575fc;
+  color: white;
+  cursor: pointer;
+}
