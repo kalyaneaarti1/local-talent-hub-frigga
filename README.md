@@ -1,16 +1,18 @@
-# React + Vite
+# Local Talent Hub
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack MERN (MongoDB, Express.js, React, Node.js) web application for discovering and booking local talent artists.
 
-Currently, two official plugins are available:
+## Code0 AI-Assisted Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This project was analyzed and refined using **CodeZero (Code0)** in VS Code as part of an AI-assisted engineering workflow.
 
-## React Compiler
+### Analysis Findings
+- Identified missing backend input validation and structured error responses.
+- Flagged the absence of centralized error-handling middleware and malformed JSON body handling.
+- Noted opportunities to strengthen MongoDB/Mongoose schema enforcement and API reliability.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Improvements Implemented
+1. **Malformed JSON Body Handler:** Added middleware to catch invalid JSON payloads and return structured `400 Bad Request` JSON responses.
+2. **Centralized Error-Handling Middleware:** Implemented a global Express error handler covering Mongoose `ValidationError` (`400`), `CastError` (`400`), duplicate key errors (`11000` → `400`), and fallback `500 Internal Server Error` responses.
+3. **404 & Health Check Routes:** Added a clean `GET /` health check endpoint and a catch-all `404 Route Not Found` JSON handler.
+4. **Payload Limit:** Added `{ limit: '10mb' }` to `express.json()` for safer request parsing.
